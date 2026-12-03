@@ -20,6 +20,9 @@ workflows:
           else
             echo "iOS project already exists, skipping"
           fi
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" $PLIST || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" $PLIST || true
 
       - name: Build iOS application
         script: |
