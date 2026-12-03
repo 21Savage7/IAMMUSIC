@@ -14,16 +14,17 @@ workflows:
 
       - name: Generate iOS project
         script: |
-          if [ ! -d ios ]; then
+          if [ ! -d ios/App/App.xcodeproj ]; then
+            rm -rf ios
             npx cap add ios
           else
-            echo "ios folder already exists, skipping"
+            echo "iOS project already exists, skipping"
           fi
 
       - name: Build iOS application
         script: |
           npx cap sync ios
-          xcodebuild -project ios/App/App.xcodeproj \
+          xcodebuild -workspace ios/App/App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
