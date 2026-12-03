@@ -20,6 +20,7 @@ workflows:
           else
             echo "iOS project already exists, skipping"
           fi
+          cp NativeAudioPlugin.swift ios/App/App/NativeAudioPlugin.swift
           PLIST=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" $PLIST || true
           /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" $PLIST || true
