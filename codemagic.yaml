@@ -1,4 +1,3 @@
-
 workflows:
   ios-cloud-build:
     name: Music Player iOS
@@ -14,7 +13,12 @@ workflows:
         script: npm install
 
       - name: Generate iOS project
-        script: npx cap add ios
+        script: |
+          if [ ! -d ios ]; then
+            npx cap add ios
+          else
+            echo "ios folder already exists, skipping"
+          fi
 
       - name: Build iOS application
         script: |
