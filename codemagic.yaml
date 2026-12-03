@@ -36,5 +36,12 @@ workflows:
             IPHONEOS_DEPLOYMENT_TARGET=15.0 \
             CODE_SIGNING_ALLOWED=NO build
 
+      - name: Create IPA
+        script: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/Build/Products/Release-iphoneos/App.app build/ipa/Payload/
+          cd build/ipa
+          zip -qr ../IAMMUSIC.ipa Payload
+
     artifacts:
-      - build/ios/Build/Products/Release-iphoneos/*.app
+      - build/IAMMUSIC.ipa
