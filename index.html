@@ -727,6 +727,8 @@ function tick2(){
  if(sheet.classList.contains('ly')&&LY.l.length&&!lyRaf)lyRaf=requestAnimationFrame(lyFrame);
  if(S.dur&&S.pos>S.dur*.12&&mode==='audio'&&S.rep!==2){const n=S.queue[nextIdx()];if(n&&warmed!==n.id){warmed=n.id;prefetch(n)}}
  if(S.dur&&mode==='audio'&&'mediaSession' in navigator)try{navigator.mediaSession.setPositionState({duration:S.dur,position:Math.min(S.pos,S.dur),playbackRate:1})}catch{}}
+/* iOS nativo (Capacitor): sesión de audio 'playback' para seguir sonando en segundo plano */
+try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform()){const NA=C.registerPlugin('NativeAudio');NA.configure().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)NA.configure().catch(()=>{})})}}catch{}
 /* segundo plano: la canción solo se detiene si la pausas tú */
 let userP=false;
 const _tg=toggle;toggle=function(){userP=mode==='audio'&&!au.paused;if(userP){clearTimeout(pT);setPlaying(false)}_tg()};
